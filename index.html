@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sabor Peruano, restaurante de cocina peruana (negocio ficticio de demostración).">
+<title>Sabor Peruano | Cocina peruana</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --fondo:#fff8ec; --superficie:#ffffff; --texto:#2e1a16; --titulo:#4a1942;
+  --rocoto:#b3261e; --aji:#f2a81d; --huacatay:#1f4d3a; --morado:#4a1942;
+  --manta:repeating-linear-gradient(90deg,#b3261e 0 40px,#f2a81d 40px 64px,#1f4d3a 64px 92px,#fff8ec 92px 100px,#4a1942 100px 140px);
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark; --fondo:#1d1118; --superficie:#2b1a24; --texto:#f6e9dc; --titulo:#ffc65c;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
+h2{font-size:clamp(2rem,5vw,3rem);color:var(--titulo);margin-bottom:1.5rem}
+.contenedor{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+section{padding:5rem 0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--aji);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:20;background:var(--morado);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap}
+.logo{font:800 1.4rem "Bricolage Grotesque",sans-serif;color:var(--aji);text-decoration:none}
+nav ul{display:flex;gap:1.8rem;list-style:none}
+nav ul a{color:#fff;text-decoration:none;font-weight:600}
+nav ul a:hover{color:var(--aji)}
+#abrir{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:8px;padding:.35rem .8rem;font:600 1rem Figtree,sans-serif;cursor:pointer}
+
+.portada{min-height:82vh;display:flex;align-items:flex-end;color:#fff;padding:4rem 0;
+  background:linear-gradient(0deg,rgba(35,8,20,.92),rgba(35,8,20,.15)),
+  url("portada.jpg") center/cover,
+  url("https://commons.wikimedia.org/wiki/Special:FilePath/Lobster_and_shrimp_ceviche.jpg?width=1600") center/cover,
+  #4a1942}
+.portada h1{font-size:clamp(3.2rem,12vw,8rem);font-weight:800;animation:subir .9s ease both}
+.portada p{font-size:1.25rem;max-width:34rem;margin:1rem 0 2rem;animation:subir .9s .15s ease both}
+.acciones{display:flex;gap:1rem;flex-wrap:wrap;animation:subir .9s .3s ease both}
+.boton{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;background:var(--aji);color:#2e1a16;transition:transform .2s}
+.boton:hover{transform:translateY(-3px)}
+.boton.borde{background:transparent;border:2px solid #fff;color:#fff}
+.manta{height:16px;background:var(--manta)}
+
+.filtros{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.filtros button{font:600 1rem Figtree,sans-serif;padding:.55rem 1.2rem;border-radius:999px;border:2px solid var(--rocoto);background:transparent;color:var(--texto);cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--rocoto);color:#fff}
+.carta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 3.5rem}
+.plato{padding:1.2rem 0;border-bottom:2px dotted var(--aji)}
+.plato[hidden]{display:none}
+.plato div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.plato h3{font-size:1.3rem}
+.plato strong{white-space:nowrap;font-size:1.15rem}
+
+.nosotros{background:var(--huacatay);color:#fff}
+.nosotros h2{color:var(--aji)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:3rem}
+
+.tarjeta{background:var(--superficie);border-radius:18px;padding:2rem;border-top:8px solid var(--rocoto)}
+table{width:100%;border-collapse:collapse}
+td{padding:.7rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
+td:last-child{text-align:right}
+#estado{margin-bottom:1rem;font-weight:600}
+iframe{width:100%;height:320px;border:0;border-radius:18px;margin-bottom:1.5rem}
+address{font-style:normal;margin-bottom:1rem}
+
+footer{background:var(--morado);color:#fff;text-align:center;padding:3rem 1rem 6rem}
+footer a{color:var(--aji)}
+footer .boton{color:#2e1a16;margin-bottom:1.5rem}
+.whatsapp{position:fixed;right:1rem;bottom:1rem;z-index:30;background:#25d366;color:#08240f;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+
+.oculto{opacity:0;transform:translateY(24px)}
+.aparece{transition:opacity .7s,transform .7s}
+@keyframes subir{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+@media (max-width:700px){
+  .js #abrir{display:block}
+  .js nav ul{display:none;width:100%;flex-direction:column;gap:.9rem;padding:.5rem 0 1.2rem}
+  .js nav ul.abierto{display:flex}
+  nav ul{flex-wrap:wrap}
+  section{padding:3.5rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="contenedor" aria-label="Principal">
+    <a class="logo" href="#inicio">Sabor Peruano</a>
+    <button id="abrir" type="button" aria-expanded="false" aria-controls="enlaces">Menú</button>
+    <ul id="enlaces">
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="portada" id="inicio">
+    <div class="contenedor">
+      <h1>Sabor Peruano</h1>
+      <p>Ceviche del día, wok a fuego alto y guisos de casa en el corazón de Miraflores.</p>
+      <div class="acciones">
+        <a class="boton" href="#carta">Ver la carta</a>
+        <a class="boton borde wa" href="https://wa.me/51900000000" target="_blank" rel="noopener">Reservar mesa</a>
+      </div>
+    </div>
+  </div>
+  <div class="manta"></div>
+
+  <section id="carta">
+    <div class="contenedor">
+      <h2>Nuestra carta</h2>
+      <div class="filtros" role="group" aria-label="Filtrar platos">
+        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filtro="entradas" aria-pressed="false">Entradas</button>
+        <button type="button" data-filtro="fondos" aria-pressed="false">Platos de fondo</button>
+        <button type="button" data-filtro="postres" aria-pressed="false">Postres y bebidas</button>
+      </div>
+      <div class="carta">
+        <article class="plato" data-cat="entradas"><div><h3>Ceviche clásico</h3><strong>S/ 38</strong></div><p>Pescado fresco, limón, ají limo, camote y choclo.</p></article>
+        <article class="plato" data-cat="entradas"><div><h3>Causa limeña de pollo</h3><strong>S/ 22</strong></div><p>Papa amarilla al ají, palta y mayonesa de la casa.</p></article>
+        <article class="plato" data-cat="entradas"><div><h3>Anticuchos de corazón</h3><strong>S/ 28</strong></div><p>A la parrilla, con papa dorada y salsa de ají.</p></article>
+        <article class="plato" data-cat="fondos"><div><h3>Lomo saltado</h3><strong>S/ 45</strong></div><p>Res al wok, cebolla, tomate, papas fritas y arroz.</p></article>
+        <article class="plato" data-cat="fondos"><div><h3>Ají de gallina</h3><strong>S/ 34</strong></div><p>Crema de ají amarillo, papa, huevo y aceituna.</p></article>
+        <article class="plato" data-cat="fondos"><div><h3>Arroz con mariscos</h3><strong>S/ 46</strong></div><p>Mariscos salteados y arroz al ají panca.</p></article>
+        <article class="plato" data-cat="postres"><div><h3>Suspiro a la limeña</h3><strong>S/ 18</strong></div><p>Manjar blanco con merengue al oporto.</p></article>
+        <article class="plato" data-cat="postres"><div><h3>Picarones</h3><strong>S/ 16</strong></div><p>De zapallo y camote, con miel de chancaca.</p></article>
+        <article class="plato" data-cat="postres"><div><h3>Chicha morada (1 litro)</h3><strong>S/ 15</strong></div><p>Maíz morado, piña, canela y limón.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="nosotros" id="nosotros">
+    <div class="contenedor dos">
+      <h2>Cocinamos como en casa, desde 2012</h2>
+      <div>
+        <p>Sabor Peruano nació como un pequeño huarique familiar. La abuela Rosa ponía las recetas y sus nietos atendían las cuatro mesas.</p>
+        <br>
+        <p>Hoy seguimos preparando el aderezo cada mañana y comprando el pescado del día. La costa, la sierra y la selva comparten la misma mesa.</p>
+      </div>
+    </div>
+  </section>
+  <div class="manta"></div>
+
+  <section id="horarios">
+    <div class="contenedor">
+      <h2>Horarios de atención</h2>
+      <div class="tarjeta">
+        <p id="estado" aria-live="polite"></p>
+        <table>
+          <tr><td>Lunes</td><td>Cerrado</td></tr>
+          <tr><td>Martes a jueves</td><td>12:00 – 22:00</td></tr>
+          <tr><td>Viernes y sábado</td><td>12:00 – 23:00</td></tr>
+          <tr><td>Domingo</td><td>11:00 – 18:00</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="contenedor">
+      <h2>Ubicación</h2>
+      <iframe title="Mapa de Miraflores, Lima" loading="lazy" src="https://maps.google.com/maps?q=Parque%20Kennedy%2C%20Miraflores%2C%20Lima&z=15&output=embed"></iframe>
+      <address>Av. de los Sabores 123, Miraflores, Lima (dirección ficticia). El mapa muestra el Parque Kennedy como referencia.</address>
+      <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Parque+Kennedy+Miraflores+Lima" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <h2 style="color:#f2a81d">¿Te guardamos una mesa?</h2>
+  <a class="boton wa" href="https://wa.me/51900000000" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  <p>Número de demostración: +51 900 000 000</p>
+  <p>Sabor Peruano es un restaurante ficticio. Foto de portada: <a href="https://commons.wikimedia.org/wiki/File:Lobster_and_shrimp_ceviche.jpg" target="_blank" rel="noopener">autor y licencia en Wikimedia Commons</a>.</p>
+</footer>
+
+<a class="boton whatsapp wa" href="https://wa.me/51900000000" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+// Cambia aquí el número: código de país + número, sin + ni espacios
+const NUMERO = "51900000000";
+const MENSAJE = "Hola, Sabor Peruano. Quisiera reservar una mesa.";
+document.querySelectorAll(".wa").forEach(a => a.href = `https://wa.me/${NUMERO}?text=${encodeURIComponent(MENSAJE)}`);
+
+// Menú para celulares
+document.documentElement.classList.add("js");
+const abrir = document.getElementById("abrir");
+const enlaces = document.getElementById("enlaces");
+function menu(abierto){
+  enlaces.classList.toggle("abierto", abierto);
+  abrir.setAttribute("aria-expanded", abierto);
+  abrir.textContent = abierto ? "Cerrar" : "Menú";
+}
+abrir.addEventListener("click", () => menu(!enlaces.classList.contains("abierto")));
+enlaces.addEventListener("click", e => { if (e.target.tagName === "A") menu(false); });
+
+// Filtros de la carta
+const botones = document.querySelectorAll("[data-filtro]");
+botones.forEach(boton => boton.addEventListener("click", () => {
+  botones.forEach(b => b.setAttribute("aria-pressed", b === boton));
+  document.querySelectorAll(".plato").forEach(p => {
+    p.hidden = boton.dataset.filtro !== "todos" && p.dataset.cat !== boton.dataset.filtro;
+  });
+}));
+
+// Abierto o cerrado, según la hora de Lima
+function actualizarEstado(){
+  const lima = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Lima" }));
+  // Domingo = 0 ... Sábado = 6
+  const horario = [[11,18], null, [12,22], [12,22], [12,22], [12,23], [12,23]][lima.getDay()];
+  const hora = lima.getHours() + lima.getMinutes() / 60;
+  const abierto = horario && hora >= horario[0] && hora < horario[1];
+  document.getElementById("estado").textContent = abierto ? "🟢 Abierto ahora" : "🔴 Cerrado ahora";
+}
+actualizarEstado();
+setInterval(actualizarEstado, 60000);
+
+// Aparición suave al desplazarse
+if ("IntersectionObserver" in window) {
+  const observador = new IntersectionObserver(entradas => entradas.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.remove("oculto");
+      observador.unobserve(e.target);
+    }
+  }));
+  document.querySelectorAll("main section > .contenedor").forEach(el => {
+    el.classList.add("aparece", "oculto");
+    observador.observe(el);
+  });
+}
+</script>
+</body>
+</html>
